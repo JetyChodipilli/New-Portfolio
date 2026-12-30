@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jety Chodipilli is a Java Backend Developer working with Spring Boot, Spring Security, Kafka, PostgreSQL, Redis, Docker, AWS, REST APIs, microservices, and event-driven systems.">
+    <meta name="keywords" content="Java Backend Developer, Spring Boot Developer, Java Developer, Microservices, Kafka, PostgreSQL, Redis, Spring Security, REST APIs, Docker, AWS, System Design">
+    <meta name="author" content="Jety Chodipilli">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f172a">
+
+    <meta property="og:title" content="Jety Chodipilli | Java Backend Developer">
+    <meta property="og:description" content="Java backend portfolio focused on Spring Boot, microservices, Kafka, security, distributed workflows, and production-focused engineering.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/portrait.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jety Chodipilli | Java Backend Developer">
+    <meta name="twitter:description" content="Spring Boot, Microservices, Kafka, PostgreSQL, Redis, Docker, AWS, and secure backend systems.">
+    <meta name="twitter:image" content="assets/portrait.png">
+
+    <title>Jety Chodipilli | Java Backend Developer</title>
+    <script src="assets/tailwind.js"></script>
+    <link rel="stylesheet" href="assets/fontawesome.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .heading-font { font-family: 'Space Grotesk', sans-serif; }
+        .skip-link {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 120;
+            transform: translateY(-160%);
+            padding: 0.65rem 0.9rem;
+            border-radius: 0.8rem;
+            background: #f97316;
+            color: white;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        #scrollProgress {
+            position: fixed;
+            inset: 0 auto auto 0;
+            width: 0;
+            height: 2px;
+            z-index: 100;
+            background: linear-gradient(90deg, #f97316, #fb923c);
+            box-shadow: 0 0 14px rgba(249,115,22,0.55);
+            pointer-events: none;
+        }
+
+        header {
+            transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        header.header-scrolled {
+            background: rgba(9,14,25,0.98);
+            box-shadow: 0 12px 34px rgba(0,0,0,0.22);
+        }
+
+        .hero-proof, .about-proof {
+            transition: transform 0.24s cubic-bezier(0.22,1,0.36,1), border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+        }
+        .hero-proof:hover, .about-proof:hover {
+            transform: translateY(-4px);
+            border-color: rgba(249,115,22,0.38);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+        }
+
+        .workflow-feature {
+            position: relative;
+            overflow: hidden;
+        }
+        .workflow-feature::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -16%;
+            height: 16%;
+            background: linear-gradient(180deg, transparent, rgba(249,115,22,0.14), transparent);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .workflow-feature:hover::after {
+            opacity: 1;
+            animation: workflowScan 2.8s linear infinite;
+        }
+        @keyframes workflowScan {
+            from { transform: translateY(0); }
+            to { transform: translateY(760%); }
+        }
+
+        .footer-link-card {
+            transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .footer-link-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(249,115,22,0.46);
+            background: rgba(255,255,255,0.055);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.18);
+        }
+        .footer-link-card i:last-child {
+            transition: transform 0.22s ease;
+        }
+        .footer-link-card:hover i:last-child {
+            transform: translateX(4px);
+        }
+        .back-to-top {
+            transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            border-color: rgba(249,115,22,0.56);
+            box-shadow: 0 10px 24px rgba(249,115,22,0.12);
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.25s ease;
+        }
+        .mobile-menu.open {
+            max-height: 520px;
+            opacity: 1;
+        }
+
+        @media (max-width: 767px) {
+            .card-hover:hover,
+            .skill-card:hover,
+            .project-card:hover,
+            .blog-card:hover,
+            .experience-card:hover,
+            .experience-bento-card:hover,
+            .engineering-note:hover,
+            .hero-proof:hover,
+            .about-proof:hover,
+            .footer-link-card:hover,
+            .back-to-top:hover,
+            #hero button:hover,
+            #hero a:hover,
+            header a:hover,
+            header button:hover,
+            #contact a:hover {
+                transform: none;
+                box-shadow: none;
+            }
+            .skill-card:hover .skill-icon,
+            .project-card:hover img,
+            .blog-card:hover img {
+                transform: none;
+            }
+            .skill-card:active,
+            .project-card:active,
+            .blog-card:active,
+            .experience-bento-card:active,
+            .engineering-note:active {
+                transform: scale(0.985);
+            }
+
+            .skill-chip:active {
+                background: #f97316;
+                border-color: #fb923c;
+                color: #ffffff;
+                transform: scale(0.98);
+            }
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            cursor: pointer;
+            transition: color 0.22s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #f97316, #fb923c);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: #fff7ed;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        .experience-card {
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(28px);
+            transition:
+                opacity 0.55s ease,
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+        }
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 1.5rem;
+            bottom: 1.5rem;
+            left: 0;
+            width: 3px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #f97316, #fb923c);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .experience-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .experience-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(249, 115, 22, 0.28);
+            box-shadow: 0 18px 45px rgba(24, 24, 27, 0.10);
+        }
+        .experience-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .card-hover {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-img {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover .project-img {
+            transform: scale(1.04);
+        }
+
+        .horizontal-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: #f97316 #27272a;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-inline: contain;
+            scroll-padding-inline: 0.25rem;
+        }
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 10px;
+        }
+        .horizontal-scroll::-webkit-scrollbar-track {
+            background: #27272a;
+            border-radius: 999px;
+        }
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background: #f97316;
+            border-radius: 999px;
+            border: 2px solid #27272a;
+        }
+        .horizontal-scroll::-webkit-scrollbar-thumb:hover {
+            background: #fb923c;
+        }
+
+        .project-card {
+            scroll-snap-stop: always;
+            transition:
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s ease,
+                box-shadow 0.28s ease;
+        }
+        .project-card img {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(249, 115, 22, 0.34);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.26);
+        }
+        .project-card:hover img {
+            transform: scale(1.035);
+            filter: saturate(1.04) contrast(1.02);
+        }
+        .project-card a i {
+            transition: transform 0.22s ease;
+        }
+        .project-card a:hover i {
+            transform: translateX(4px);
+        }
+
+        .skill-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 100%;
+            background:
+                radial-gradient(circle at top right, rgba(249, 115, 22, 0.08), transparent 34%),
+                #18181b;
+            transition:
+                transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.26s ease,
+                box-shadow 0.26s ease,
+                background-color 0.26s ease;
+        }
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 1.5rem;
+            right: 1.5rem;
+            height: 2px;
+            background: linear-gradient(90deg, #f97316, #fb923c 48%, transparent);
+            opacity: 0.68;
+            transform: scaleX(0.72);
+            transform-origin: left;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(249, 115, 22, 0.72);
+            box-shadow:
+                0 18px 42px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(249, 115, 22, 0.06);
+        }
+        .skill-card:hover::before {
+            transform: scaleX(1);
+            opacity: 1;
+        }
+        .skill-icon {
+            width: 2.75rem;
+            height: 2.75rem;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.9rem;
+            color: #fb923c;
+            background: rgba(249, 115, 22, 0.10);
+            border: 1px solid rgba(249, 115, 22, 0.18);
+            transition:
+                transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.26s ease,
+                border-color 0.26s ease;
+        }
+        .skill-card:hover .skill-icon {
+            transform: translateY(-2px) scale(1.08);
+            background: rgba(249, 115, 22, 0.16);
+            border-color: rgba(249, 115, 22, 0.34);
+        }
+        .skill-chip {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.1rem;
+            padding: 0.45rem 0.8rem;
+            border-radius: 999px;
+            background: #27272a;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #d4d4d8;
+            font-size: 0.78rem;
+            line-height: 1.2;
+            white-space: normal;
+            cursor: default;
+            transition:
+                transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.18s ease,
+                border-color 0.18s ease,
+                color 0.18s ease,
+                box-shadow 0.18s ease;
+        }
+        .skill-chip:hover {
+            background: #f97316;
+            border-color: #fb923c;
+            color: #ffffff;
+            transform: translateY(-2px) scale(1.025);
+            box-shadow: 0 8px 18px rgba(249, 115, 22, 0.20);
+        }
+        .skill-note {
+            color: #a1a1aa;
+            font-size: 0.86rem;
+            line-height: 1.55;
+        }
+
+        #hero button,
+        #hero a,
+        header a,
+        header button,
+        #contact a,
+        .project-nav-button {
+            transition:
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.2s ease,
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+        }
+        #hero button:hover,
+        #hero a:hover,
+        header a:hover,
+        header button:hover,
+        #contact a:hover,
+        .project-nav-button:not(:disabled):hover {
+            transform: translateY(-2px);
+        }
+        #hero button:active,
+        #hero a:active,
+        header a:active,
+        header button:active,
+        #contact a:active,
+        .project-nav-button:not(:disabled):active {
+            transform: scale(0.98);
+        }
+
+        .blog-card {
+            transition:
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s ease,
+                box-shadow 0.28s ease;
+        }
+        .blog-card img {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+        }
+        .blog-card:hover img {
+            transform: scale(1.025);
+        }
+
+        .motion-reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition:
+                opacity 0.56s ease,
+                transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--motion-delay, 0ms);
+        }
+        .motion-reveal.reveal-left {
+            transform: translateX(-28px);
+        }
+        .motion-reveal.reveal-right {
+            transform: translateX(28px);
+        }
+        .motion-reveal.reveal-up {
+            transform: translateY(24px);
+        }
+        .motion-reveal.motion-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .experience-bento-card {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transition:
+                transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.38s ease,
+                border-color 0.38s ease;
+        }
+        .experience-bento-card::after {
+            content: '';
+            position: absolute;
+            inset: -35% auto -35% -42%;
+            width: 38%;
+            transform: skewX(-16deg);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .experience-bento-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 28px 70px rgba(24,24,27,0.18);
+        }
+        .experience-bento-card:hover::after {
+            left: 118%;
+        }
+        .experience-signal {
+            transition:
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.28s ease,
+                border-color 0.28s ease;
+        }
+        .experience-bento-card:hover .experience-signal {
+            transform: translateX(5px);
+        }
+        .experience-bento-card:hover .experience-signal:nth-child(2) {
+            transition-delay: 45ms;
+        }
+        .experience-bento-card:hover .experience-signal:nth-child(3) {
+            transition-delay: 90ms;
+        }
+        .experience-chip {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2rem;
+            padding: 0.4rem 0.72rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            line-height: 1.2;
+            transition:
+                transform 0.18s ease,
+                background-color 0.18s ease,
+                border-color 0.18s ease,
+                color 0.18s ease;
+        }
+        .experience-chip-dark {
+            color: #d4d4d8;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.09);
+        }
+        .experience-chip-light {
+            color: #52525b;
+            background: #f4f4f5;
+            border: 1px solid #e4e4e7;
+        }
+        .experience-chip:hover {
+            background: #f97316;
+            border-color: #f97316;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .current-pulse {
+            position: relative;
+        }
+        .current-pulse::after {
+            content: '';
+            position: absolute;
+            inset: 50% auto auto 50%;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            border: 1px solid rgba(249,115,22,0.45);
+            transform: translate(-50%, -50%) scale(1);
+            animation: currentPulse 2.8s ease-out infinite;
+        }
+        @keyframes currentPulse {
+            0% { opacity: 0.65; transform: translate(-50%, -50%) scale(1); }
+            70%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.8); }
+        }
+
+        .engineering-note {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            transition:
+                transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.36s ease,
+                box-shadow 0.36s ease;
+        }
+        .engineering-note:hover {
+            transform: translateY(-7px);
+            border-color: rgba(249,115,22,0.52);
+            box-shadow: 0 26px 70px rgba(0,0,0,0.26);
+        }
+        .engineering-note .note-icon {
+            transition:
+                transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.28s ease;
+        }
+        .engineering-note:hover .note-icon {
+            transform: rotate(-6deg) scale(1.08);
+            background: rgba(249,115,22,0.18);
+        }
+        .engineering-note .note-arrow {
+            transition: transform 0.24s ease;
+        }
+        .engineering-note:hover .note-arrow {
+            transform: translateX(5px);
+        }
+        .engineering-note .note-image {
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+        }
+        .engineering-note:hover .note-image {
+            transform: scale(1.045);
+            filter: saturate(1.05) contrast(1.03);
+        }
+        .decision-step {
+            position: relative;
+            padding-left: 1.05rem;
+            transition: transform 0.24s ease, color 0.24s ease;
+        }
+        .decision-step::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55rem;
+            width: 0.38rem;
+            height: 0.38rem;
+            border-radius: 999px;
+            background: #f97316;
+            box-shadow: 0 0 0 4px rgba(249,115,22,0.08);
+        }
+        .engineering-note:hover .decision-step {
+            transform: translateX(3px);
+        }
+        .engineering-note:hover .decision-step:nth-child(2) { transition-delay: 35ms; }
+        .engineering-note:hover .decision-step:nth-child(3) { transition-delay: 70ms; }
+
+        /* Experience now uses a two-card bento layout; timeline styles intentionally removed. */
+
+        .project-nav-button:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .project-progress-track {
+            background: rgba(255, 255, 255, 0.10);
+        }
+        .project-progress-bar {
+            width: 25%;
+            transition: width 0.25s ease;
+        }
+
+        :focus-visible {
+            outline: 2px solid #f97316;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 639px) {
+            .horizontal-scroll::-webkit-scrollbar {
+                height: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+            .motion-reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .current-pulse::after,
+            .workflow-feature::after {
+                animation: none !important;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="atelier.css">
+</head>
+<body class="bg-zinc-950 text-white min-w-0">
+    <a href="#projects" class="skip-link">Skip to projects</a>
+    <div id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    <header class="glass sticky top-0 z-50 border-b border-white/10 relative">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex justify-between items-center gap-4">
+            <button onclick="navigateToSection('hero')" class="flex items-center gap-3 min-w-0 text-left">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 bg-gradient-to-br from-orange-500 to-amber-600 rounded-xl sm:rounded-2xl flex items-center justify-center text-white text-lg sm:text-2xl font-bold shadow-inner">JC</div>
+                <div class="min-w-0">
+                    <span class="heading-font text-base sm:text-xl md:text-2xl tracking-tight truncate block">Jety Chodipilli</span>
+                    <p class="hidden sm:block text-[11px] md:text-xs text-zinc-400 -mt-0.5 truncate">Java Backend Developer</p>
+                </div>
+            </button>
+
+            <nav class="hidden xl:flex items-center gap-6 2xl:gap-8 text-sm font-medium">
+                <a href="#hero" onclick="navigateToSection('hero'); return false;" class="nav-link active">Home</a>
+                <a href="#about" onclick="navigateToSection('about'); return false;" class="nav-link">About</a>
+                <a href="#skills" onclick="navigateToSection('skills'); return false;" class="nav-link">Skills</a>
+                <a href="#experience" onclick="navigateToSection('experience'); return false;" class="nav-link">Experience</a>
+                <a href="#projects" onclick="navigateToSection('projects'); return false;" class="nav-link">Projects</a>
+                <a href="#blog" onclick="navigateToSection('blog'); return false;" class="nav-link">Notes</a>
+                <a href="#contact" onclick="navigateToSection('contact'); return false;" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden lg:flex items-center gap-2 2xl:gap-3">
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-2xl text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-download"></i> Resume
+                    </a>
+                    <a href="https://github.com/JetyChodipilli" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 flex items-center justify-center hover:bg-white/10 rounded-xl text-xl transition-all"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/jetychodipilli" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 flex items-center justify-center hover:bg-white/10 rounded-xl text-xl transition-all"><i class="fa-brands fa-linkedin"></i></a>
+                    <button onclick="navigateToSection('contact')" class="hidden 2xl:inline-flex px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-2xl transition-all">Work With Me</button>
+                </div>
+
+                <button id="mobileMenuButton" onclick="toggleMobileMenu()" aria-label="Open navigation menu" aria-expanded="false" class="xl:hidden w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 transition-all">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu xl:hidden absolute top-full left-0 right-0 border-t border-white/10 bg-zinc-950/95 backdrop-blur-xl shadow-2xl">
+            <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 py-4">
+                <nav class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 text-sm font-medium">
+                    <button onclick="mobileNavigate('hero')" class="text-left px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl hover:bg-white/10">Home</button>
+                    <button onclick="mobileNavigate('about')" class="text-left px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl hover:bg-white/10">About</button>
+                    <button onclick="mobileNavigate('skills')" class="text-left px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl hover:bg-white/10">Skills</button>
+                    <button onclick="mobileNavigate('experience')" class="text-left px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl hover:bg-white/10">Experience</button>
+                    <button onclick="mobileNavigate('projects')" class="text-left px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl hover:bg-white/10">Projects</button>
+                    <button onclick="mobileNavigate('blog')" class="text-left px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl hover:bg-white/10">Notes</button>
+                    <button onclick="mobileNavigate('contact')" class="text-left px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl hover:bg-white/10">Contact</button>
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl hover:bg-white/10"><i class="fa-solid fa-download mr-2"></i>Resume</a>
+                </nav>
+                <div class="mt-3 flex gap-3">
+                    <a href="https://github.com/JetyChodipilli" target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-3 text-center rounded-xl bg-white/10"><i class="fa-brands fa-github mr-2"></i>GitHub</a>
+                    <a href="https://www.linkedin.com/in/jetychodipilli" target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-3 text-center rounded-xl bg-white/10"><i class="fa-brands fa-linkedin mr-2"></i>LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero" class="atelier-hero">
+      <div class="atelier-inner">
+        <div class="atelier-copy">
+          <div class="atelier-kicker atelier-enter"><span class="atelier-dot"></span> JAVA BACKEND DEVELOPER <span class="atelier-sep">/</span> HYDERABAD, IN</div>
+          <div class="atelier-name atelier-enter">Jety Chodipilli</div>
+          <h1 class="atelier-heading"><span class="atelier-line"><span>Reliable software.</span></span><span class="atelier-line"><span><em>Clear decisions.</em></span></span></h1>
+          <p class="atelier-description atelier-enter">I build and validate Java and Spring Boot applications, focusing on secure APIs, role-based workflows, reliable state transitions and systems that are easier to test.</p>
+          <div class="atelier-actions atelier-enter"><a href="#projects" class="atelier-cta" onclick="navigateToSection('projects');return false;">Explore backend work <span aria-hidden="true">↗</span></a><a class="atelier-resume" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">Download résumé <span aria-hidden="true">↓</span></a></div>
+          <div class="atelier-tech atelier-enter" aria-label="Primary technologies"><span>Java 21</span><span>Spring Boot</span><span>Kafka</span><span>PostgreSQL</span><span>Redis</span></div>
+        </div>
+        <figure class="atelier-portrait atelier-enter">
+          <span class="atelier-frame-mark top-left"></span><span class="atelier-frame-mark bottom-right"></span>
+          <div class="atelier-photo-mat"><div class="atelier-photo"><img src="assets/portrait.png" alt="Portrait of Jety Chodipilli" width="1020" height="1048" fetchpriority="high" decoding="async"></div></div>
+          <figcaption><strong>Jety Chodipilli</strong><span>Backend engineering · Quality · Systems</span></figcaption>
+        </figure>
+      </div>
+      <div class="atelier-proof atelier-enter" aria-label="Project evidence">
+        <div class="hero-proof"><strong>7</strong><div><b>Role-based workflows</b><small>BrainServe Connect</small></div></div>
+        <div class="hero-proof"><strong>5</strong><div><b>Microservices</b><small>Guided healthcare build</small></div></div>
+        <div class="hero-proof"><strong>263</strong><div><b>Automated checks</b><small>Public project snapshot</small></div></div>
+        <a href="#about" class="atelier-scroll" aria-label="Explore professional summary" onclick="navigateToSection('about');return false;"><span>SCROLL</span><i aria-hidden="true">↓</i></a>
+      </div>
+    </section>
+
+<!-- ABOUT -->
+    <section id="about" class="bg-white py-12 sm:py-14 lg:py-20">
+        <div class="max-w-screen-xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                <div class="hidden lg:block lg:col-span-4">
+                    <img src="assets/portrait.png" alt="Jety Chodipilli" loading="lazy" decoding="async" class="rounded-3xl shadow-xl w-full max-w-sm mx-auto">
+                </div>
+
+                <div class="lg:col-span-8">
+                    <span class="text-xs font-semibold tracking-[0.18em] uppercase text-orange-600">Professional Summary</span>
+                    <h2 class="heading-font text-3xl sm:text-4xl lg:text-5xl mt-3 text-zinc-900 max-w-4xl">
+                        Java backend development focused on secure APIs, workflow-heavy systems, and distributed services.
+                    </h2>
+
+                    <p class="mt-5 text-[15px] sm:text-base lg:text-lg leading-7 lg:leading-8 text-zinc-600 max-w-4xl">
+                        At Brainserve Groups, I work across OYS and BrainServe Connect, validating role-based workflows, approvals, notifications, release behavior, and backend-supported operations. I also worked through a guided five-service healthcare microservices project using Spring Cloud Gateway, JWT, Kafka, gRPC, PostgreSQL, and Docker. I care about clear service boundaries, predictable state transitions, and code that can be tested and debugged without guesswork.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-7">
+                        <div class="about-proof rounded-2xl border border-zinc-200 bg-zinc-50 p-4">
+                            <div class="text-orange-600 text-lg"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="font-semibold text-zinc-900 mt-3">Security & Access</div>
+                            <div class="text-sm text-zinc-500 mt-1">Spring Security, JWT, RBAC, BCrypt</div>
+                        </div>
+                        <div class="about-proof rounded-2xl border border-zinc-200 bg-zinc-50 p-4">
+                            <div class="text-orange-600 text-lg"><i class="fa-solid fa-wave-square"></i></div>
+                            <div class="font-semibold text-zinc-900 mt-3">Distributed Workflows</div>
+                            <div class="text-sm text-zinc-500 mt-1">Kafka, gRPC, service boundaries, events</div>
+                        </div>
+                        <div class="about-proof rounded-2xl border border-zinc-200 bg-zinc-50 p-4">
+                            <div class="text-orange-600 text-lg"><i class="fa-solid fa-flask-vial"></i></div>
+                            <div class="font-semibold text-zinc-900 mt-3">Verification</div>
+                            <div class="text-sm text-zinc-500 mt-1">263 automated project checks + release validation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS - Recruiter-friendly backend stack -->
+    <section id="skills" class="py-12 sm:py-14 lg:py-24 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-9 sm:mb-12">
+                <span class="bg-orange-100 text-orange-600 px-5 py-2 rounded-3xl text-sm font-semibold">EXPERTISE</span>
+                <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-4 text-white">Backend Skills & Technologies</h2>
+                <p class="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+                    The stack I use across backend development, APIs, security, distributed systems, databases, testing, and delivery.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+                <article class="skill-card border border-zinc-700 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7">
+                    <div class="flex items-start gap-4">
+                        <div class="skill-icon"><i class="fa-brands fa-java text-xl"></i></div>
+                        <div>
+                            <h3 class="font-semibold text-lg sm:text-xl text-white">Java Core</h3>
+                            <p class="skill-note mt-1">Language fundamentals and backend programming.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="skill-chip">Java 8 / 17 / 21</span>
+                        <span class="skill-chip">OOP</span>
+                        <span class="skill-chip">Multithreading</span>
+                        <span class="skill-chip">Collections</span>
+                        <span class="skill-chip">Generics</span>
+                        <span class="skill-chip">JDBC</span>
+                    </div>
+                </article>
+
+                <article class="skill-card border border-zinc-700 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7">
+                    <div class="flex items-start gap-4">
+                        <div class="skill-icon"><i class="fa-solid fa-leaf text-lg"></i></div>
+                        <div>
+                            <h3 class="font-semibold text-lg sm:text-xl text-white">Spring Backend</h3>
+                            <p class="skill-note mt-1">Application, persistence, and reactive backend development.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="skill-chip">Spring Boot</span>
+                        <span class="skill-chip">Spring MVC</span>
+                        <span class="skill-chip">Spring Data JPA</span>
+                        <span class="skill-chip">Hibernate</span>
+                        <span class="skill-chip">Spring Cloud</span>
+                        <span class="skill-chip">WebFlux</span>
+                    </div>
+                </article>
+
+                <article class="skill-card border border-zinc-700 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7">
+                    <div class="flex items-start gap-4">
+                        <div class="skill-icon"><i class="fa-solid fa-diagram-project text-lg"></i></div>
+                        <div>
+                            <h3 class="font-semibold text-lg sm:text-xl text-white">Architecture & Messaging</h3>
+                            <p class="skill-note mt-1">Service communication and event-driven application design.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="skill-chip">Microservices</span>
+                        <span class="skill-chip">REST APIs</span>
+                        <span class="skill-chip">Apache Kafka</span>
+                        <span class="skill-chip">Event-Driven</span>
+                        <span class="skill-chip">gRPC</span>
+                        <span class="skill-chip">Protocol Buffers</span>
+                        <span class="skill-chip">API Gateway</span>
+                        <span class="skill-chip">Eureka</span>
+                    </div>
+                </article>
+
+                <article class="skill-card border border-zinc-700 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7">
+                    <div class="flex items-start gap-4">
+                        <div class="skill-icon"><i class="fa-solid fa-shield-halved text-lg"></i></div>
+                        <div>
+                            <h3 class="font-semibold text-lg sm:text-xl text-white">Security</h3>
+                            <p class="skill-note mt-1">Authentication and role-based API protection.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="skill-chip">Spring Security</span>
+                        <span class="skill-chip">JWT</span>
+                        <span class="skill-chip">OAuth 2.0</span>
+                        <span class="skill-chip">RBAC</span>
+                        <span class="skill-chip">BCrypt</span>
+                        <span class="skill-chip">Secure Coding</span>
+                    </div>
+                </article>
+
+                <article class="skill-card border border-zinc-700 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7">
+                    <div class="flex items-start gap-4">
+                        <div class="skill-icon"><i class="fa-solid fa-database text-lg"></i></div>
+                        <div>
+                            <h3 class="font-semibold text-lg sm:text-xl text-white">Data & Caching</h3>
+                            <p class="skill-note mt-1">Relational, document, and runtime data stores.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="skill-chip">PostgreSQL</span>
+                        <span class="skill-chip">MySQL</span>
+                        <span class="skill-chip">MongoDB</span>
+                        <span class="skill-chip">Oracle</span>
+                        <span class="skill-chip">Redis</span>
+                        <span class="skill-chip">Flyway</span>
+                    </div>
+                </article>
+
+                <article class="skill-card border border-zinc-700 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7">
+                    <div class="flex items-start gap-4">
+                        <div class="skill-icon"><i class="fa-solid fa-cloud-arrow-up text-lg"></i></div>
+                        <div>
+                            <h3 class="font-semibold text-lg sm:text-xl text-white">Delivery, Testing & Tools</h3>
+                            <p class="skill-note mt-1">Build, test, debug, and deployment workflow.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="skill-chip">AWS EC2 / RDS / SES</span>
+                        <span class="skill-chip">Docker</span>
+                        <span class="skill-chip">GitHub Actions</span>
+                        <span class="skill-chip">GitLab CI</span>
+                        <span class="skill-chip">JUnit 5</span>
+                        <span class="skill-chip">Mockito</span>
+                        <span class="skill-chip">Postman</span>
+                        <span class="skill-chip">Git</span>
+                        <span class="skill-chip">IntelliJ IDEA</span>
+                        <span class="skill-chip">Chrome DevTools</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="mt-5 sm:mt-6 flex flex-wrap justify-center gap-2 text-xs sm:text-sm text-zinc-500">
+                <span>Supporting:</span>
+                <span>Python</span><span>•</span>
+                <span>HTML/CSS</span><span>•</span>
+                <span>Thymeleaf/JSP</span><span>•</span><span>React/TypeScript (projects)</span><span>•</span><span>Codex &amp; Claude (AI-assisted projects)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="py-14 sm:py-16 lg:py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+                <span class="bg-orange-100 text-orange-600 px-5 py-2 rounded-3xl text-sm font-semibold">PROFESSIONAL EXPERIENCE</span>
+                <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-4 text-zinc-900">Where I've Worked</h2>
+                <p class="mt-4 text-sm sm:text-base text-zinc-500 leading-relaxed">
+                    Two roles, shown side by side: current product work and the backend foundation that came before it.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 max-w-7xl mx-auto">
+                <article class="experience-bento-card reveal-left lg:col-span-7 rounded-3xl border border-zinc-800 bg-zinc-950 text-white p-6 sm:p-8 lg:p-9">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center">
+                                <i class="fa-solid fa-code text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs tracking-[0.18em] uppercase text-zinc-500">Current Role</span>
+                                    <span class="current-pulse w-2 h-2 rounded-full bg-orange-500" aria-hidden="true"></span>
+                                </div>
+                                <h3 class="heading-font text-2xl sm:text-3xl mt-2">Jr. Java Developer</h3>
+                                <p class="text-orange-400 font-medium mt-1">Brainserve Groups Pvt Limited</p>
+                            </div>
+                        </div>
+                        <div class="text-sm text-zinc-500 shrink-0">May 2026 - Present</div>
+                    </div>
+
+                    <p class="mt-6 text-sm sm:text-base leading-7 text-zinc-300 max-w-3xl">
+                        I work across OYS release validation and BrainServe Connect, checking how role-based workflows, approvals, notifications, and application behavior hold together end to end.
+                    </p>
+
+                    <div class="mt-7 space-y-3">
+                        <div class="experience-signal rounded-2xl border border-white/10 bg-white/[0.035] p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="mt-0.5 w-8 h-8 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-diagram-project"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Workflow behavior across roles</h4>
+                                    <p class="text-sm text-zinc-400 mt-1 leading-relaxed">Validate access rules, content updates, assessment delivery, approval paths, and notification triggers across connected modules.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="experience-signal rounded-2xl border border-white/10 bg-white/[0.035] p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="mt-0.5 w-8 h-8 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-bug-slash"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Defect tracing and verification</h4>
+                                    <p class="text-sm text-zinc-400 mt-1 leading-relaxed">Reproduce issues, coordinate fixes, retest changes, and check completed work against requirements and acceptance criteria.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="experience-signal rounded-2xl border border-white/10 bg-white/[0.035] p-4">
+                            <div class="flex items-start gap-3">
+                                <div class="mt-0.5 w-8 h-8 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Backend and operational exposure</h4>
+                                    <p class="text-sm text-zinc-400 mt-1 leading-relaxed">Work around Spring-based services, RBAC, Kafka notifications, PostgreSQL-backed workflows, Redis-supported flows, audit trails, and release checks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-7 flex flex-wrap gap-2">
+                        <span class="experience-chip experience-chip-dark">Java</span>
+                        <span class="experience-chip experience-chip-dark">Spring Boot</span>
+                        <span class="experience-chip experience-chip-dark">Spring Security</span>
+                        <span class="experience-chip experience-chip-dark">Kafka</span>
+                        <span class="experience-chip experience-chip-dark">PostgreSQL</span>
+                        <span class="experience-chip experience-chip-dark">Redis</span>
+                        <span class="experience-chip experience-chip-dark">REST APIs</span>
+                    </div>
+                </article>
+
+                <article class="experience-bento-card reveal-right lg:col-span-5 rounded-3xl border border-zinc-200 bg-zinc-50 text-zinc-900 p-6 sm:p-8 lg:p-9">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center">
+                                <i class="fa-solid fa-server text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs tracking-[0.18em] uppercase text-zinc-400">Backend Foundation</span>
+                                <h3 class="heading-font text-2xl sm:text-3xl mt-2">Java Backend Developer Intern</h3>
+                                <p class="text-orange-600 font-medium mt-1">Quick Bitz</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 text-sm text-zinc-500">May 2025 - Sep 2025</div>
+
+                    <p class="mt-5 text-sm sm:text-base leading-7 text-zinc-600">
+                        Contributed to a warehouse management web application, focusing on Spring Boot order workflows, customer and vendor email support, and repository maintenance.
+                    </p>
+
+                    <div class="mt-7 space-y-3">
+                        <div class="experience-signal rounded-2xl border border-zinc-200 bg-white p-4">
+                            <h4 class="font-semibold text-zinc-900">Order repository</h4>
+                            <p class="text-sm text-zinc-600 mt-1 leading-relaxed">Maintained order repository components for the warehouse management workflow.</p>
+                        </div>
+                        <div class="experience-signal rounded-2xl border border-zinc-200 bg-white p-4">
+                            <h4 class="font-semibold text-zinc-900">AWS SES email support</h4>
+                            <p class="text-sm text-zinc-600 mt-1 leading-relaxed">Built the AWS SES email service for customer and vendor feedback, communications and support.</p>
+                        </div>
+                        <div class="experience-signal rounded-2xl border border-zinc-200 bg-white p-4">
+                            <h4 class="font-semibold text-zinc-900">Spring Scheduler</h4>
+                            <p class="text-sm text-zinc-600 mt-1 leading-relaxed">Implemented scheduled order status updates for ordered, successful, failed and delivered.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-7 flex flex-wrap gap-2">
+                        <span class="experience-chip experience-chip-light">Spring Boot</span>
+                        <span class="experience-chip experience-chip-light">Spring Scheduler</span>
+                        <span class="experience-chip experience-chip-light">AWS SES</span>
+                        <span class="experience-chip experience-chip-light">Order workflows</span>
+                        <span class="experience-chip experience-chip-light">Repository maintenance</span>
+                        <span class="experience-chip experience-chip-light">Backend services</span>
+                    </div>
+
+                    <a href="https://res.cloudinary.com/dtl11fi8q/image/upload/v1774870409/Jety_Intern_certificate_snfc78.pdf" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-orange-600 hover:text-orange-700">
+                        View internship certificate <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS - Horizontal Scroll with Detailed Descriptions -->
+    <section id="projects" class="py-14 sm:py-16 lg:py-24 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 sm:mb-10">
+                <span class="bg-orange-100 text-orange-600 px-5 py-2 rounded-3xl text-sm font-semibold">SELECTED WORK</span>
+                <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-4 text-white">Featured Projects</h2>
+                <p class="mt-4 text-sm sm:text-base text-zinc-400">Explore backend systems, architecture choices, and implementation details. Swipe, scroll, or use the arrows.</p>
+            </div>
+
+            <div class="mb-4 sm:mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-sm text-zinc-400">
+                    <i class="fa-solid fa-arrows-left-right text-orange-500"></i>
+                    <span id="projectCounter" aria-live="polite">Project 1 of 6</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="projectPrev" type="button" onclick="scrollProjects(-1)" aria-label="Previous project" class="project-nav-button w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button id="projectNext" type="button" onclick="scrollProjects(1)" aria-label="Next project" class="project-nav-button w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-orange-500 hover:bg-orange-600 flex items-center justify-center text-white transition-all">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="project-progress-track h-1.5 rounded-full overflow-hidden mb-5" aria-hidden="true">
+                <div id="projectProgress" class="project-progress-bar h-full bg-orange-500 rounded-full"></div>
+            </div>
+
+            <div id="projectScroll" tabindex="0" aria-label="Featured projects carousel" class="horizontal-scroll flex gap-4 sm:gap-6 md:gap-8 overflow-x-auto pb-5 md:pb-7 snap-x snap-mandatory scroll-smooth -mx-1 px-1">
+                <!-- BrainServe Connect -->
+                <div class="project-card min-w-[calc(100vw-2.75rem)] sm:min-w-[400px] md:min-w-[440px] xl:min-w-[460px] bg-zinc-900 border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden group snap-start">
+                    <div class="w-full h-48 sm:h-56 md:h-64 bg-zinc-950 overflow-hidden flex items-center justify-center">
+                        <img src="assets/brainserve-dashboard.jpg" alt="BrainServe Connect public sample-data visitor interface" loading="lazy" class="project-img w-full h-full object-contain">
+                    </div>
+                    <div class="p-6 sm:p-8">
+                        <div class="text-5xl mb-4">🔐</div>
+                        <h3 class="heading-font text-lg sm:text-xl md:text-2xl font-medium text-white leading-tight break-words">BrainServe Connect</h3>
+                        <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed break-words">An enterprise visitor and workforce platform centered on secure role-based workflows, state transitions, internal notifications, and auditability.</p>
+
+                        <div class="mt-6">
+                            <p class="font-medium text-white mb-2">Core Capabilities:</p>
+                            <ul class="text-sm text-zinc-400 space-y-1">
+                                <li>• Seven-role RBAC with server-side authorization across System Admin, CEO, HR, Team Lead, Employee, Receptionist, and Security</li>
+                                <li>• Controlled visitor lifecycle: security intake → reception verification → approval → QR pass → check-in/completion</li>
+                                <li>• Kafka for internal calls and workflow notifications, with PostgreSQL, Redis, and Flyway supporting persistence and runtime flows</li>
+                                <li>• Public implementation snapshot: 263 automated source and regression checks; separate browser verification</li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6">
+                            <p class="font-medium text-white mb-2">Tech Stack:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Java 21</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Spring Boot 3</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Spring Security</span>
+
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">PostgreSQL</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Kafka</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Redis</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Docker</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex flex-wrap items-center gap-3">
+                            <a href="https://brain-serve-connect-vercel-demo.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-5 py-3 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-3xl transition-all">
+                                Public Demo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <span class="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-zinc-400 border border-white/10 rounded-3xl">
+                                <i class="fa-solid fa-lock"></i> Private working repo
+                            </span>
+                            <a class="atelier-evidence-link" href="https://github.com/JetyChodipilli/V2_Brainserve_Connect_gstack" target="_blank" rel="noopener noreferrer">Implementation snapshot ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1. Healthcare Patient Management System -->
+                <div class="project-card min-w-[calc(100vw-2.75rem)] sm:min-w-[400px] md:min-w-[440px] xl:min-w-[460px] bg-zinc-900 border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden group snap-start">
+                    <img src="assets/healthcare.png" alt="Healthcare Patient Management System" loading="lazy" class="project-img w-full h-48 sm:h-56 md:h-64 object-cover">
+                    <div class="p-6 sm:p-8">
+                        <div class="text-5xl mb-4">🏥</div>
+                        <h3 class="heading-font text-lg sm:text-xl md:text-2xl font-medium text-white leading-tight break-words">Healthcare Patient Management System</h3><p class="atelier-project-label">Guided microservices learning project</p>
+                        <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed break-words">A five-service healthcare backend built to explore clear service boundaries, secure API entry, synchronous gRPC calls, asynchronous Kafka events, and containerized deployment.</p>
+                        
+                        <div class="mt-6">
+                            <p class="font-medium text-white mb-2">Architecture Highlights:</p>
+                            <ul class="text-sm text-zinc-400 space-y-1">
+                                <li>• Five services: Patient, Billing, Analytics, Auth, and API Gateway</li>
+                                <li>• JWT authentication behind Spring Cloud Gateway for protected patient and billing APIs</li>
+                                <li>• gRPC + Protocol Buffers for synchronous Patient → Billing communication</li>
+                                <li>• Kafka consumer groups for analytics events, with Docker Compose for local orchestration</li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6">
+                            <p class="font-medium text-white mb-2">Tech Stack:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Spring Boot</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Spring Cloud Gateway</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Kafka</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">gRPC + Protobuf</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">JWT</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">PostgreSQL</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Docker</span>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/JetyChodipilli/Healthcare-Patient-Management-System-Microservice" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-3 text-sm font-medium text-white hover:text-orange-400">
+                            View on GitHub <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Payment Processing Microservice -->
+                <div class="project-card min-w-[calc(100vw-2.75rem)] sm:min-w-[400px] md:min-w-[440px] xl:min-w-[460px] bg-zinc-900 border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden group snap-start">
+                    <img src="assets/payment.png" alt="Payment Processing Microservice" loading="lazy" class="project-img w-full h-48 sm:h-56 md:h-64 object-cover">
+                    <div class="p-6 sm:p-8">
+                        <div class="text-5xl mb-4">💳</div>
+                        <h3 class="heading-font text-lg sm:text-xl md:text-2xl font-medium text-white leading-tight break-words">Payment Processing Microservice</h3>
+                        <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed break-words">Secure payment processing microservice integrated with Stripe and MySQL for full transaction tracking.</p>
+                        
+                        <div class="mt-6">
+                            <p class="font-medium text-white mb-2">How it Works:</p>
+                            <ul class="text-sm text-zinc-400 space-y-1">
+                                <li>• User initiates payment via REST API</li>
+                                <li>• Spring Boot service processes charge using Stripe SDK</li>
+                                <li>• Transaction details (charge ID, amount, status) are stored in MySQL</li>
+                                <li>• Full audit trail maintained for every transaction</li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6">
+                            <p class="font-medium text-white mb-2">Tech Stack:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Spring Boot 3</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Stripe SDK</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">MySQL</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Spring Data JPA</span>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/JetyChodipilli/Payment-Processing-Microservice-with-Stripe-and-MySQL" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-3 text-sm font-medium text-white hover:text-orange-400">
+                            View on GitHub <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. Diabetic Retinopathy Detection -->
+                <div class="project-card min-w-[calc(100vw-2.75rem)] sm:min-w-[400px] md:min-w-[440px] xl:min-w-[460px] bg-zinc-900 border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden group snap-start">
+                    <img src="assets/retinopathy.png" alt="Diabetic Retinopathy Detection" loading="lazy" class="project-img w-full h-48 sm:h-56 md:h-64 object-cover">
+                    <div class="p-6 sm:p-8">
+                        <div class="text-5xl mb-4">🧠</div>
+                        <h3 class="heading-font text-lg sm:text-xl md:text-2xl font-medium text-white leading-tight break-words">Diabetic Retinopathy Detection</h3>
+                        <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed break-words">Deep learning system for classifying diabetic retinopathy stages from retinal fundus images.</p>
+                        
+                        <div class="mt-6">
+                            <p class="font-medium text-white mb-2">How it Works:</p>
+                            <ul class="text-sm text-zinc-400 space-y-1">
+                                <li>• Preprocessing & data augmentation on fundus images</li>
+                                <li>• Comparative study of 6 CNN architectures</li>
+                                <li>• DenseNet model trained to classify 5 severity stages</li>
+                                <li>• Achieved 98% accuracy on APTOS 2019 dataset</li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6">
+                            <p class="font-medium text-white mb-2">Tech Stack:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Python</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">TensorFlow</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">Keras</span>
+                                <span class="px-4 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-3xl">DenseNet</span>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/JetyChodipilli/Diabetic-Retinopathy-Using-Machine-learning-Algorithms" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-3 text-sm font-medium text-white hover:text-orange-400">
+                            View on GitHub <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            <div class="project-card min-w-[calc(100vw-2.75rem)] sm:min-w-[400px] md:min-w-[440px] xl:min-w-[460px] bg-zinc-900 border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden group snap-start"><div class="atelier-project-diagram"><svg viewBox="0 0 400 200" aria-hidden="true"><path d="M60 100 H140 V55 H220 M140 100 V145 H220"/><rect x="25" y="78" width="70" height="44" rx="6"/><rect x="220" y="32" width="140" height="46" rx="6"/><rect x="220" y="122" width="140" height="46" rx="6"/><circle cx="140" cy="100" r="6"/><text x="60" y="103">API</text><text x="290" y="59">STATE</text><text x="290" y="151">WORKFLOW</text></svg><span>ILLUSTRATIVE ARCHITECTURE</span></div><div class="p-6 sm:p-8"><p class="atelier-project-label">05 / PUBLIC ENGINEERING WORK</p><h3 class="heading-font text-xl sm:text-2xl font-medium text-white mt-3">Client Onboarding Platform</h3><p class="text-zinc-400 mt-3 leading-relaxed">Multi-tenant onboarding and versioned workflows.</p><div class="mt-6"><p class="font-medium text-white mb-2">Core Capabilities:</p><ul class="text-sm text-zinc-400 space-y-1"><li>• Tenant-scoped authorization and multi-factor authentication</li><li>• Immutable workflow versions preserve state for active onboarding runs</li><li>• Secure client invitations and private assets with documented validation</li></ul></div><p class="mt-6 text-zinc-300 text-sm">Java 17 · Spring Boot · PostgreSQL · Flyway · Testcontainers</p><div class="mt-8"><a class="atelier-evidence-link" href="https://github.com/JetyChodipilli/Client-Onboarding" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></div></div><div class="project-card min-w-[calc(100vw-2.75rem)] sm:min-w-[400px] md:min-w-[440px] xl:min-w-[460px] bg-zinc-900 border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden group snap-start"><div class="atelier-project-diagram"><svg viewBox="0 0 400 200" aria-hidden="true"><path d="M60 100 H140 V55 H220 M140 100 V145 H220"/><rect x="25" y="78" width="70" height="44" rx="6"/><rect x="220" y="32" width="140" height="46" rx="6"/><rect x="220" y="122" width="140" height="46" rx="6"/><circle cx="140" cy="100" r="6"/><text x="60" y="103">API</text><text x="290" y="59">STATE</text><text x="290" y="151">WORKFLOW</text></svg><span>ILLUSTRATIVE ARCHITECTURE</span></div><div class="p-6 sm:p-8"><p class="atelier-project-label">06 / PUBLIC ENGINEERING WORK</p><h3 class="heading-font text-xl sm:text-2xl font-medium text-white mt-3">SeatEngine / SeatSure</h3><p class="text-zinc-400 mt-3 leading-relaxed">Booking system design centered on concurrency and recovery.</p><div class="mt-6"><p class="font-medium text-white mb-2">Core Capabilities:</p><ul class="text-sm text-zinc-400 space-y-1"><li>• Explores optimistic and pessimistic locking and Redis coordination</li><li>• Database-backed idempotency and payment compensation</li><li>• Kafka outbox delivery, consumer deduplication and dead-letter handling</li></ul></div><p class="mt-6 text-zinc-300 text-sm">Spring Boot · JPA · Redis · Kafka · JWT</p><div class="mt-8"><a class="atelier-evidence-link" href="https://github.com/JetyChodipilli/SeatEngine" target="_blank" rel="noopener noreferrer">View repository ↗</a></div></div></div>
+</div>
+        </div>
+    </section>
+
+    <!-- ENGINEERING NOTES -->
+    <section id="blog" class="py-14 sm:py-16 lg:py-24 bg-zinc-900">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-9 sm:mb-12">
+                <span class="bg-orange-100 text-orange-600 px-5 py-2 rounded-3xl text-sm font-semibold">ENGINEERING NOTES</span>
+                <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-4 text-white">How I Think About Backend Systems</h2>
+                <p class="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+                    Short notes from systems I've built: the context, the choice, and why that choice made sense.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+                <article class="engineering-note workflow-feature reveal-left lg:col-span-7 lg:row-span-2 min-h-[500px] rounded-3xl border border-white/10 bg-zinc-950">
+                    <img src="assets/engineering-note.jpg" alt="Java Spring Boot backend request and service flow" loading="lazy" class="note-image absolute inset-0 w-full h-full object-cover opacity-35">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/90 to-zinc-950/35"></div>
+                    <div class="relative h-full p-6 sm:p-8 lg:p-10 flex flex-col justify-end">
+                        <div class="flex items-center gap-3 text-xs font-semibold tracking-[0.16em] uppercase text-orange-400">
+                            <span class="note-icon w-10 h-10 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></span>
+                            Workflow Design
+                        </div>
+                        <h3 class="heading-font text-2xl sm:text-3xl lg:text-4xl text-white mt-5 max-w-2xl">Seven roles, one visitor journey: keeping approvals safe without losing the flow</h3>
+                        <p class="mt-4 text-sm sm:text-base text-zinc-300 leading-7 max-w-2xl">
+                            BrainServe Connect has separate responsibilities for Security, Reception, HR, Team Leads, Employees, and leadership. The challenge is not just RBAC; it is making sure each state change is valid before the visitor can move forward.
+                        </p>
+
+                        <div class="mt-6 grid sm:grid-cols-3 gap-3">
+                            <div class="rounded-2xl border border-white/10 bg-black/20 p-4">
+                                <div class="text-xs text-zinc-500 uppercase tracking-wider">Context</div>
+                                <div class="text-sm text-white mt-2">Multiple roles touch the same visitor lifecycle.</div>
+                            </div>
+                            <div class="rounded-2xl border border-white/10 bg-black/20 p-4">
+                                <div class="text-xs text-zinc-500 uppercase tracking-wider">Focus</div>
+                                <div class="text-sm text-white mt-2">RBAC + validated state transitions + auditability.</div>
+                            </div>
+                            <div class="rounded-2xl border border-white/10 bg-black/20 p-4">
+                                <div class="text-xs text-zinc-500 uppercase tracking-wider">Why it matters</div>
+                                <div class="text-sm text-white mt-2">Permissions alone do not protect an invalid workflow.</div>
+                            </div>
+                        </div>
+
+                        <a href="https://brain-serve-connect-vercel-demo.vercel.app/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-orange-400 hover:text-orange-300">
+                            View BrainServe Connect demo <i class="fa-solid fa-arrow-right note-arrow"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="engineering-note reveal-right lg:col-span-5 rounded-3xl border border-white/10 bg-zinc-950 p-6 sm:p-8">
+                    <div class="flex items-center gap-3">
+                        <div class="note-icon w-11 h-11 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center">
+                            <i class="fa-solid fa-arrows-left-right"></i>
+                        </div>
+                        <div class="text-xs font-semibold tracking-[0.16em] uppercase text-orange-400">Architecture Decision</div>
+                    </div>
+
+                    <h3 class="heading-font text-2xl sm:text-3xl text-white mt-5">Why I used gRPC between Patient and Billing</h3>
+
+                    <div class="mt-6 space-y-4 text-sm text-zinc-400 leading-relaxed">
+                        <div class="decision-step"><strong class="text-zinc-200">Context:</strong> Patient and Billing needed frequent synchronous communication.</div>
+                        <div class="decision-step"><strong class="text-zinc-200">Choice:</strong> gRPC with Protocol Buffers instead of another REST hop.</div>
+                        <div class="decision-step"><strong class="text-zinc-200">Reason:</strong> Typed contracts and a smaller binary payload fit that service boundary better.</div>
+                    </div>
+
+                    <a href="https://github.com/JetyChodipilli/Healthcare-Patient-Management-System-Microservice" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-orange-400">
+                        View healthcare architecture <i class="fa-solid fa-arrow-right note-arrow"></i>
+                    </a>
+                </article>
+
+                <article class="engineering-note reveal-right lg:col-span-5 rounded-3xl border border-white/10 bg-zinc-950 p-6 sm:p-8">
+                    <div class="flex items-center gap-3">
+                        <div class="note-icon w-11 h-11 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center">
+                            <i class="fa-solid fa-wave-square"></i>
+                        </div>
+                        <div class="text-xs font-semibold tracking-[0.16em] uppercase text-orange-400">Event-Driven Design</div>
+                    </div>
+
+                    <h3 class="heading-font text-2xl sm:text-3xl text-white mt-5">Where Kafka helps — and where it should stay out of the way</h3>
+
+                    <div class="mt-6 space-y-4 text-sm text-zinc-400 leading-relaxed">
+                        <div class="decision-step"><strong class="text-zinc-200">Analytics:</strong> Kafka consumer groups let analytics ingest events without coupling itself to transactional services.</div>
+                        <div class="decision-step"><strong class="text-zinc-200">Notifications:</strong> BrainServe Connect uses Kafka for internal calls and workflow notifications.</div>
+                        <div class="decision-step"><strong class="text-zinc-200">Boundary:</strong> I keep synchronous calls for work that needs an immediate answer and events for work that benefits from decoupling.</div>
+                    </div>
+
+                    <div class="mt-7 flex flex-wrap gap-2">
+                        <span class="experience-chip experience-chip-dark">Kafka</span>
+                        <span class="experience-chip experience-chip-dark">Consumer Groups</span>
+                        <span class="experience-chip experience-chip-dark">Event-Driven</span>
+                        <span class="experience-chip experience-chip-dark">Service Boundaries</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+   <!-- CONTACT -->
+    <section id="contact" class="bg-black py-14 sm:py-16 lg:py-20">
+        <div class="max-w-screen-xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div class="rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-950 to-zinc-900 p-6 sm:p-9 lg:p-12 text-center relative overflow-hidden">
+                <div class="absolute -top-24 -right-16 w-64 h-64 rounded-full bg-orange-500/10 blur-3xl"></div>
+                <div class="relative">
+                    <span class="text-xs font-semibold tracking-[0.18em] uppercase text-orange-400">Let's Connect</span>
+                    <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-3">Hiring for Java / Spring Boot?</h2>
+                    <p class="text-zinc-400 mt-4 max-w-2xl mx-auto leading-relaxed">
+                        I'm interested in backend work involving APIs, security, distributed systems, event-driven workflows, and production-focused engineering.
+                    </p>
+                    <div class="mt-7 flex flex-col sm:flex-row justify-center gap-3">
+                        <a href="mailto:jetychodipilli@gmail.com" class="inline-flex items-center justify-center gap-3 px-6 py-3.5 bg-orange-500 hover:bg-orange-600 rounded-2xl font-semibold">
+                            <i class="fa-solid fa-envelope"></i> jetychodipilli@gmail.com
+                        </a>
+                        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-6 py-3.5 border border-white/15 hover:border-orange-500/40 rounded-2xl font-semibold text-zinc-200">
+                            <i class="fa-solid fa-file-pdf"></i> Open Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#070b12] border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6 lg:px-8 py-12 lg:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+                <div class="lg:col-span-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center font-bold text-white text-xl">JC</div>
+                        <div>
+                            <div class="heading-font text-xl text-white">Jety Chodipilli</div>
+                            <div class="text-sm text-zinc-500">Java Backend Developer</div>
+                        </div>
+                    </div>
+                    <p class="mt-5 text-sm sm:text-base leading-7 text-zinc-400 max-w-md">
+                        Java backend developer working with Spring Boot, Spring Security, Kafka, PostgreSQL, Redis, Docker, AWS, and service-to-service communication.
+                    </p>
+                    <button onclick="navigateToSection('contact')" class="mt-6 inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-300 hover:bg-orange-500/15 font-semibold">
+                        Let's talk backend <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <h3 class="font-semibold text-white">Quick links</h3>
+                    <div class="mt-5 grid grid-cols-2 lg:grid-cols-1 gap-2 text-sm">
+                        <button onclick="navigateToSection('about')" class="text-left text-zinc-400 hover:text-orange-400 py-1">About</button>
+                        <button onclick="navigateToSection('skills')" class="text-left text-zinc-400 hover:text-orange-400 py-1">Skills</button>
+                        <button onclick="navigateToSection('experience')" class="text-left text-zinc-400 hover:text-orange-400 py-1">Experience</button>
+                        <button onclick="navigateToSection('projects')" class="text-left text-zinc-400 hover:text-orange-400 py-1">Projects</button>
+                        <button onclick="navigateToSection('blog')" class="text-left text-zinc-400 hover:text-orange-400 py-1">Engineering Notes</button>
+                        <button onclick="navigateToSection('contact')" class="text-left text-zinc-400 hover:text-orange-400 py-1">Contact</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <h3 class="font-semibold text-white">Connect</h3>
+                    <div class="grid sm:grid-cols-2 gap-3 mt-5">
+                        <a href="https://github.com/JetyChodipilli" target="_blank" rel="noopener noreferrer" class="footer-link-card rounded-2xl border border-white/10 bg-white/[0.025] p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-github text-xl text-white"></i>
+                                <div><div class="text-sm font-semibold text-white">GitHub</div><div class="text-xs text-zinc-500">Backend projects</div></div>
+                            </div>
+                            <i class="fa-solid fa-arrow-right text-zinc-600"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/jetychodipilli" target="_blank" rel="noopener noreferrer" class="footer-link-card rounded-2xl border border-white/10 bg-white/[0.025] p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-linkedin text-xl text-blue-400"></i>
+                                <div><div class="text-sm font-semibold text-white">LinkedIn</div><div class="text-xs text-zinc-500">Professional profile</div></div>
+                            </div>
+                            <i class="fa-solid fa-arrow-right text-zinc-600"></i>
+                        </a>
+                        <a href="mailto:jetychodipilli@gmail.com" class="footer-link-card rounded-2xl border border-white/10 bg-white/[0.025] p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-envelope text-xl text-orange-400"></i>
+                                <div><div class="text-sm font-semibold text-white">Email</div><div class="text-xs text-zinc-500">Start a conversation</div></div>
+                            </div>
+                            <i class="fa-solid fa-arrow-right text-zinc-600"></i>
+                        </a>
+                        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="footer-link-card rounded-2xl border border-white/10 bg-white/[0.025] p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-file-pdf text-xl text-orange-400"></i>
+                                <div><div class="text-sm font-semibold text-white">Resume</div><div class="text-xs text-zinc-500">One-page ATS PDF</div></div>
+                            </div>
+                            <i class="fa-solid fa-arrow-right text-zinc-600"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="text-xs sm:text-sm text-zinc-500">© 2026 Jety Chodipilli · Java Backend Developer</div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-zinc-500">
+                    <span><i class="fa-brands fa-java text-orange-400 mr-1"></i> Java</span>
+                    <span><i class="fa-solid fa-leaf text-green-500 mr-1"></i> Spring Boot</span>
+                    <span>Kafka</span>
+                    <span>PostgreSQL</span>
+                    <span>System Design</span>
+                </div>
+                <button onclick="navigateToSection('hero')" class="back-to-top w-11 h-11 rounded-2xl border border-white/10 bg-white/[0.03] text-zinc-300 flex items-center justify-center" aria-label="Back to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function updateScrollUI() {
+            const doc = document.documentElement;
+            const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+            const progress = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+            const progressBar = document.getElementById('scrollProgress');
+            if (progressBar) progressBar.style.width = `${progress}%`;
+
+            const header = document.querySelector('header');
+            if (header) header.classList.toggle('header-scrolled', window.scrollY > 16);
+        }
+
+        function setupActiveNavigation() {
+            if (!('IntersectionObserver' in window)) return;
+            const sections = ['hero','about','skills','experience','projects','blog','contact']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+
+            const observer = new IntersectionObserver((entries) => {
+                const visible = entries.filter(entry => entry.isIntersecting)
+                    .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+                if (!visible) return;
+                const id = visible.target.id;
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    const action = link.getAttribute('onclick') || '';
+                    link.classList.toggle('active', action.includes(id));
+                });
+            }, { rootMargin: '-20% 0px -60% 0px', threshold: [0.05,0.15,0.35] });
+
+            sections.forEach(section => observer.observe(section));
+        }
+
+        function navigateToSection(sectionId) {
+            const el = document.getElementById(sectionId);
+            if (!el) return;
+
+            const header = document.querySelector('header');
+            const offset = header ? header.offsetHeight + 8 : 80;
+            const topPos = el.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: topPos, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const action = link.getAttribute('onclick') || '';
+                if (action.includes(sectionId)) link.classList.add('active');
+            });
+        }
+
+        function toggleMobileMenu(forceClose = false) {
+            const menu = document.getElementById('mobileMenu');
+            const button = document.getElementById('mobileMenuButton');
+            const icon = document.getElementById('mobileMenuIcon');
+            if (!menu || !button || !icon) return;
+
+            const shouldOpen = forceClose ? false : !menu.classList.contains('open');
+            menu.classList.toggle('open', shouldOpen);
+            button.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+            icon.className = shouldOpen ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+        }
+
+        function mobileNavigate(sectionId) {
+            toggleMobileMenu(true);
+            setTimeout(() => navigateToSection(sectionId), 50);
+        }
+
+        function getProjectState() {
+            const scroller = document.getElementById('projectScroll');
+            if (!scroller) return null;
+
+            const cards = Array.from(scroller.querySelectorAll('.project-card'));
+            if (!cards.length) return null;
+
+            const scrollerLeft = scroller.getBoundingClientRect().left;
+            let activeIndex = 0;
+            let smallestDistance = Infinity;
+
+            cards.forEach((card, index) => {
+                const distance = Math.abs(card.getBoundingClientRect().left - scrollerLeft);
+                if (distance < smallestDistance) {
+                    smallestDistance = distance;
+                    activeIndex = index;
+                }
+            });
+
+            return { scroller, cards, activeIndex };
+        }
+
+        function updateProjectNavigation() {
+            const state = getProjectState();
+            if (!state) return;
+
+            const { scroller, cards, activeIndex } = state;
+            const prev = document.getElementById('projectPrev');
+            const next = document.getElementById('projectNext');
+            const counter = document.getElementById('projectCounter');
+            const progress = document.getElementById('projectProgress');
+
+            const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+            const atStart = scroller.scrollLeft <= 4;
+            const atEnd = scroller.scrollLeft >= maxScroll - 4;
+
+            if (prev) prev.disabled = atStart;
+            if (next) next.disabled = atEnd;
+            if (counter) counter.textContent = `Project ${activeIndex + 1} of ${cards.length}`;
+
+            if (progress) {
+                const percent = maxScroll > 0
+                    ? Math.max(25, Math.min(100, 25 + (scroller.scrollLeft / maxScroll) * 75))
+                    : 100;
+                progress.style.width = `${percent}%`;
+            }
+        }
+
+        function scrollProjects(direction) {
+            const state = getProjectState();
+            if (!state) return;
+
+            const { scroller, cards, activeIndex } = state;
+            const targetIndex = Math.max(0, Math.min(cards.length - 1, activeIndex + direction));
+            cards[targetIndex].scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                block: 'nearest',
+                inline: 'start'
+            });
+        }
+
+        function setupProjectNavigation() {
+            const scroller = document.getElementById('projectScroll');
+            if (!scroller) return;
+
+            let ticking = false;
+            scroller.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        updateProjectNavigation();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            scroller.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    scrollProjects(1);
+                } else if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    scrollProjects(-1);
+                }
+            });
+
+            updateProjectNavigation();
+        }
+
+        function setupRevealAnimations() {
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const selectors = [
+                '#hero .hero-proof',
+                '#about h2',
+                '#about .text-zinc-600',
+                '#about .about-proof',
+                '#skills .skill-card',
+                '#experience .experience-bento-card',
+                '#projects .project-card',
+                '#blog .engineering-note',
+                '#contact h2',
+                '#contact p',
+                '#contact a',
+                'footer .footer-link-card'
+            ];
+
+            const elements = document.querySelectorAll(selectors.join(', '));
+            elements.forEach((element, index) => {
+                element.classList.add('motion-reveal');
+                element.style.setProperty('--motion-delay', `${Math.min((index % 6) * 70, 350)}ms`);
+
+                if (element.matches('#experience .experience-bento-card:first-of-type, #blog .engineering-note:first-of-type')) {
+                    element.classList.add('reveal-left');
+                } else if (element.matches('#experience .experience-bento-card:last-of-type, #blog .engineering-note:nth-of-type(2), #blog .engineering-note:nth-of-type(3)')) {
+                    element.classList.add('reveal-right');
+                } else {
+                    element.classList.add('reveal-up');
+                }
+            });
+
+            if (reduceMotion || !('IntersectionObserver' in window)) {
+                elements.forEach(element => element.classList.add('motion-visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, revealObserver) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('motion-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -8% 0px'
+            });
+
+            elements.forEach(element => observer.observe(element));
+        }
+
+        function animateExperience() {
+            document.querySelectorAll('.experience-card').forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top <= window.innerHeight * 0.9) {
+                    card.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            animateExperience();
+            updateScrollUI();
+        }, { passive: true });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1280) toggleMobileMenu(true);
+            updateProjectNavigation();
+        });
+
+        document.addEventListener('click', (event) => {
+            const menu = document.getElementById('mobileMenu');
+            const button = document.getElementById('mobileMenuButton');
+            if (!menu || !button || !menu.classList.contains('open')) return;
+
+            if (!menu.contains(event.target) && !button.contains(event.target)) {
+                toggleMobileMenu(true);
+            }
+        });
+
+        window.addEventListener('load', () => {
+            const firstNav = document.querySelector('.nav-link');
+            if (firstNav) firstNav.classList.add('active');
+            animateExperience();
+            setupProjectNavigation();
+            setupRevealAnimations();
+            setupActiveNavigation();
+            updateScrollUI();
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert("Please email jetychodipilli@gmail.com to send your message.");
+                this.reset();
+            });
+        }
+    </script>
+<script src="atelier.js"></script>
+</body>
+</html>

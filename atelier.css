@@ -1,0 +1,109 @@
+/* Atelier refinement: the original section layouts and content rhythm remain intact. */
+:root{--paper:#fcfaf5;--paper-deep:#f1eee6;--ink:#182c2b;--ink-soft:#42605d;--green:#0e6b5c;--mint:#92e1cb;--deep:#142927;--deep-2:#1b3834;--rule:#d9dfd5;--dark-rule:#35524d;--easing:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}.heading-font{font-family:"Space Grotesk",Inter,Arial,sans-serif}
+body .glass{background:rgba(252,250,245,.95);border-color:var(--rule);backdrop-filter:blur(18px);color:var(--ink);position:sticky;top:0;z-index:60}
+body header.header-scrolled{background:rgba(252,250,245,.98);box-shadow:0 7px 24px #172b2410;border-color:var(--rule)}
+header>div:first-child{max-width:1360px}header button,header a{color:var(--ink)}header .nav-link.active,header .nav-link:hover{color:var(--green)}
+header .nav-link::after{background:var(--green);height:1px}header [class*="from-orange-"]{background:var(--ink);color:var(--paper);border-radius:6px;box-shadow:none}
+header [class*="text-zinc-400"]{color:var(--ink-soft)}header a[aria-label="GitHub"],header a[aria-label="LinkedIn"],#mobileMenuButton{border:1px solid var(--rule);border-radius:8px;background:transparent}
+header a:hover,header button:hover{color:var(--green)}header a[href*="resume.pdf"]{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:8px}
+header button[onclick*="contact"]{background:var(--green);color:white;border-radius:8px}
+#mobileMenu{background:var(--paper);color:var(--ink);border-color:var(--rule)}
+#mobileMenu a,#mobileMenu button{color:var(--ink)}#mobileMenu a:hover,#mobileMenu button:hover{background:var(--paper-deep)}
+#scrollProgress{height:2px;background:var(--green);box-shadow:none;z-index:70}
+.skip-link{background:var(--green)!important;color:white}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--green);outline-offset:5px}
+#skills :focus-visible,#projects :focus-visible,#blog :focus-visible,#contact :focus-visible{outline-color:var(--mint)}
+.atelier-hero{background:var(--paper);color:var(--ink);overflow:hidden;padding:70px clamp(20px,5vw,80px) 0;position:relative}
+.atelier-inner{max-width:1230px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(35px,6vw,91px);align-items:center;padding-bottom:64px}
+.atelier-copy{min-width:0}
+.atelier-kicker{display:flex;align-items:center;gap:9px;color:var(--green);font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.08em;flex-wrap:wrap}
+.atelier-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px #0e6b5c13;flex-shrink:0}.atelier-sep{color:#a1aca2}
+.atelier-name{font:600 15px/1.4 Inter,Arial,sans-serif;letter-spacing:.005em;color:var(--ink-soft);margin-top:29px}
+.atelier-heading{font:400 clamp(58px,6.1vw,91px)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.064em;color:var(--ink);margin:12px 0 22px}
+.atelier-heading em{color:var(--green);font-style:italic}.atelier-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}.atelier-line>span{display:block;animation:atelierType .9s var(--easing) both}
+.atelier-line:nth-child(2)>span{animation-delay:.10s}
+.atelier-description{font-size:clamp(16px,1.4vw,19px);line-height:1.7;color:var(--ink-soft);max-width:610px}
+.atelier-actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 25px}.atelier-cta,.atelier-resume{height:52px;display:inline-flex;align-items:center;justify-content:space-between;gap:18px;padding:0 21px;font-size:14px;font-weight:700;border:1px solid var(--green);border-radius:6px;transition:transform .25s var(--easing),background .25s,color .25s,border-color .25s}
+.atelier-cta{background:var(--green);color:white}.atelier-resume{color:var(--ink);background:transparent;border-color:var(--rule)}.atelier-cta span,.atelier-resume span{font-size:19px;line-height:1;transition:transform .25s var(--easing)}
+.atelier-cta:hover{background:var(--ink);border-color:var(--ink);color:white}.atelier-resume:hover{border-color:var(--green);color:var(--green)}
+.atelier-cta:hover span{transform:translate(3px,-3px)}.atelier-resume:hover span{transform:translateY(3px)}
+.atelier-tech{display:flex;flex-wrap:wrap;gap:7px}.atelier-tech span{padding:6px 12px;border:1px solid var(--rule);border-radius:5px;font-size:12px;color:var(--ink-soft);transition:color .22s,border .22s,background .22s}.atelier-tech span:hover{border-color:var(--green);color:var(--green);background:#edf4ec}
+.atelier-portrait{position:relative;margin:0 auto;width:100%;max-width:425px;transform-style:preserve-3d;animation:atelierPortrait 1.08s .13s var(--easing) both}.atelier-photo-mat{border:1px solid #d9d9cb;padding:14px;background:#ede9df;box-shadow:12px 16px 0 #e4e9df;position:relative;transition:transform .55s var(--easing)}
+.atelier-photo{overflow:hidden;position:relative;aspect-ratio:1/1.06;background:#2d3030}.atelier-photo img{width:100%;height:100%;object-fit:cover;object-position:center 33%;transition:transform .8s var(--easing)}
+.atelier-frame-mark{width:22px;height:22px;position:absolute;border-color:var(--green);z-index:3;pointer-events:none}.atelier-frame-mark.top-left{top:-8px;left:-8px;border-top:1px solid;border-left:1px solid}.atelier-frame-mark.bottom-right{bottom:34px;right:-8px;border-bottom:1px solid;border-right:1px solid}
+.atelier-portrait figcaption{margin-top:28px;padding-top:13px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;color:var(--ink)}.atelier-portrait figcaption span{font-size:10px;color:var(--ink-soft)}
+.atelier-portrait:hover .atelier-photo img{transform:scale(1.035)}
+.atelier-proof{max-width:1230px;margin:0 auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:stretch;gap:0}
+.atelier-proof .hero-proof{display:flex;align-items:center;gap:15px;padding:25px 22px 25px 0;color:var(--ink);background:transparent;box-shadow:none}
+.atelier-proof .hero-proof+.hero-proof{border-left:1px solid var(--rule);padding-left:25px}.atelier-proof .hero-proof strong{font:400 42px/1 Georgia,serif;letter-spacing:-.035em;color:var(--green)}.atelier-proof .hero-proof b{display:block;font-size:13px}.atelier-proof .hero-proof small{display:block;color:var(--ink-soft);font-size:11px;margin-top:3px}
+.atelier-proof .hero-proof:hover{transform:translateY(-2px);background:transparent;border-color:var(--rule)}.atelier-scroll{align-self:center;padding:15px 0 15px 26px;display:flex;align-items:center;gap:11px;color:var(--ink-soft);font:500 10px/1 monospace;letter-spacing:.1em}.atelier-scroll i{font:20px Georgia,serif;color:var(--green);transition:transform .3s var(--easing)}.atelier-scroll:hover i{transform:translateY(5px)}
+.atelier-enter{animation:atelierEnter .75s var(--easing) both}.atelier-name{animation-delay:.04s}.atelier-description{animation-delay:.20s}.atelier-actions{animation-delay:.29s}.atelier-tech{animation-delay:.38s}.atelier-proof{animation-delay:.48s}
+@keyframes atelierType{from{transform:translateY(112%);opacity:0}to{transform:translateY(0);opacity:1}}@keyframes atelierEnter{from{transform:translateY(15px);opacity:0}to{transform:translateY(0);opacity:1}}@keyframes atelierPortrait{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+/* Original six skill cards, original bento experience cards, original carousel. */
+#about,#experience{background:var(--paper);color:var(--ink)}
+#about>div,#experience>div,#skills>div,#projects>div,#blog>div,#contact>div{max-width:1320px}
+#about h2,#experience h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.046em;color:var(--ink)}
+#about .about-proof{background:#f4f2ea;border:1px solid var(--rule);border-radius:12px}
+#about .about-proof:hover{border-color:var(--green);box-shadow:0 10px 35px #18382c12}
+#skills,#projects,#blog,#contact,footer{background:var(--deep);color:#f6f4ed}
+#projects{background:#112622}#blog{background:#203b36}#contact{background:#10231f}
+#skills h2,#projects h2,#blog h2,#contact h2{font-family:Georgia,serif;font-weight:400;color:#faf8f1;letter-spacing:-.04em}
+#skills .skill-card{background:var(--deep-2);border-color:var(--dark-rule);border-radius:15px;min-height:100%;isolation:isolate}
+#skills .skill-card::before{left:0;right:0;height:1px;background:var(--mint);opacity:.65;transform:scaleX(0);transition:transform .4s var(--easing)}
+#skills .skill-card:hover::before{transform:scaleX(1);opacity:1}
+#skills .skill-card::after{content:"";position:absolute;inset:0;background:radial-gradient(250px circle at var(--px,50%) var(--py,0%),#a4efd813,transparent 75%);pointer-events:none;opacity:0;transition:opacity .32s;z-index:-1}
+#skills .skill-card:hover::after{opacity:1}
+#skills .skill-card:hover{border-color:#78cbb4;box-shadow:0 18px 35px #07161033;transform:translateY(-5px)}
+#skills .skill-icon{background:#31534b;color:var(--mint);border:1px solid #42685e;border-radius:11px;transition:transform .35s var(--easing),background .25s}
+#skills .skill-card:hover .skill-icon{transform:translateY(-2px) rotate(-5deg);background:#39675a}
+#skills .skill-chip{background:#26463f;color:#e0eee7;border:1px solid #3d5f56;border-radius:6px;transition:background .2s,border .2s,color .2s,transform .25s var(--easing)}
+#skills .skill-chip:hover{background:var(--mint);border-color:var(--mint);color:var(--deep);transform:translateY(-2px)}
+#skills .skill-note,#skills .text-zinc-400,#projects .text-zinc-400,#blog .text-zinc-400,#contact .text-zinc-400{color:#b2c6bd}
+#skills .text-zinc-500,#projects .text-zinc-500,#blog .text-zinc-500,#contact .text-zinc-500{color:#9bad9f}
+#experience .experience-bento-card{border-radius:18px;background:#16332e;color:#f9f7ed;border-color:#285249;box-shadow:0 14px 25px #183a2312}
+#experience .experience-bento-card:last-child{background:#f4f1e8;color:var(--ink);border-color:var(--rule)}
+#experience .experience-bento-card::after{display:none}
+#experience .experience-bento-card:hover{border-color:var(--green);transform:translateY(-5px);box-shadow:0 22px 40px #18382c17}
+#experience .experience-signal{border-radius:11px;transition:transform .28s var(--easing),background .25s,border-color .25s;transform:translateX(0)}
+#experience .experience-bento-card:first-child .experience-signal{background:#203e37;border-color:#39584f}
+#experience .experience-bento-card:last-child .experience-signal{background:var(--paper);border-color:#d9dfd5}
+#experience .experience-signal:hover{transform:translateX(3px);border-color:var(--green)}
+#experience .experience-chip{border-radius:5px}
+#experience .experience-chip-dark{background:#284c42;color:#ddece4;border-color:#48665d}
+#experience .experience-chip-light{background:#e2e9de;color:#245147;border-color:#d0ddd0}
+#experience .current-pulse{background:var(--mint);box-shadow:0 0 0 4px #92e1cb22}
+#experience .current-pulse::after{border-color:var(--mint)}
+#experience .experience-bento-card:first-child .text-zinc-500{color:#b1c0b5}#experience .experience-bento-card:first-child .text-zinc-400{color:#bbd1c6}
+#projects .project-card{background:#1a3530;border-color:#34554b;border-radius:16px;min-width:min(460px,calc(100vw - 44px))}
+#projects .project-card:hover{border-color:var(--mint);box-shadow:0 15px 35px #07130c35}
+#projects .project-card:hover img{transform:scale(1.035);filter:none}
+#projects .project-card>img{object-fit:contain;background:#eaece4;padding:10px}
+#projects .project-card>div:first-child{background:#203b34}
+#projects .project-card .bg-zinc-800{background:#2b4d43;border:1px solid #42685a;color:#e4eee4;border-radius:6px}
+#projects .project-card .text-5xl{font-size:25px;line-height:1.2}
+#projects .project-nav-button{border-radius:8px}#projects .project-nav-button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--mint)}
+#projects #projectProgress{background:var(--mint)}
+#projects .horizontal-scroll{scrollbar-color:#8acbb3 #28443a}
+#projects .horizontal-scroll::-webkit-scrollbar-track{background:#28443a}#projects .horizontal-scroll::-webkit-scrollbar-thumb{background:#8acbb3;border-color:#28443a}
+#blog .engineering-note,#contact .footer-link-card,footer .footer-link-card{background:#25433a;border-color:#456657;border-radius:14px}
+#blog .engineering-note:hover,#contact .footer-link-card:hover,footer .footer-link-card:hover{border-color:var(--mint);box-shadow:0 14px 30px #0c201a44;transform:translateY(-4px)}
+.workflow-feature::after{display:none}#blog .note-image{filter:saturate(.75)}
+#about [class*="text-orange-"],#experience [class*="text-orange-"]{color:var(--green)}
+#experience .experience-bento-card:first-child [class*="text-orange-"],#skills [class*="text-orange-"],#projects [class*="text-orange-"],#blog [class*="text-orange-"],#contact [class*="text-orange-"],footer [class*="text-orange-"]{color:var(--mint)}
+body [class*="bg-orange-100"]{background:#e0eadf;color:#14574b;border-radius:6px}
+body #skills [class*="bg-orange-100"],body #projects [class*="bg-orange-100"],body #blog [class*="bg-orange-100"]{background:#2d5145;color:#b9ebd8}
+#experience [class*="bg-orange-500/10"]{background:#2a4a40;border-color:#406557}
+#experience [class*="bg-orange-100"]{background:#e0eadf;color:var(--green)}
+#projects [class~="bg-orange-500"],#contact [class~="bg-orange-500"],footer [class~="bg-orange-500"]{background:#96ddc4;color:#113228}
+#projects [class~="bg-orange-500"]:hover,#contact [class~="bg-orange-500"]:hover{background:#d1f3df;color:var(--deep)}
+.atelier-project-label{font-size:11px;font-family:monospace;color:var(--mint);letter-spacing:.04em;margin:8px 0}
+.atelier-evidence-link{display:inline-flex;align-items:center;color:var(--mint);font-weight:600;font-size:13px;border-bottom:1px solid transparent;padding:4px 0;transition:transform .24s var(--easing),border-color .24s}.atelier-evidence-link:hover{transform:translateX(3px);border-color:var(--mint)}
+.atelier-project-diagram{height:16rem;display:grid;align-content:center;justify-items:center;padding:28px;background:#203b34}.atelier-project-diagram svg{max-width:100%;width:360px;stroke:#8fd7bd;fill:none;stroke-width:1.5}.atelier-project-diagram svg text{font:11px monospace;fill:#b4e5d0;stroke:none;text-anchor:middle}.atelier-project-diagram span{font:10px monospace;letter-spacing:.06em;color:#b4c9b9}
+.motion-reveal{transition:opacity .65s var(--easing),transform .75s var(--easing),border-color .25s,box-shadow .25s;transition-delay:var(--motion-delay,0ms)}.motion-reveal.reveal-left{transform:translateX(-20px)}.motion-reveal.reveal-right{transform:translateX(20px)}.motion-reveal.reveal-up{transform:translateY(20px)}.motion-reveal.motion-visible{transform:translate3d(0,0,0);transition-delay:0ms}
+#skills .motion-visible.skill-card:hover,#experience .motion-visible.experience-bento-card:hover,#projects .motion-visible.project-card:hover,#blog .motion-visible.engineering-note:hover{transform:translateY(-5px)}
+.atelier-nav-current{color:var(--green)}
+@media(max-width:1023px){.atelier-hero{padding:55px clamp(20px,4vw,46px) 0}.atelier-inner{gap:37px;padding-bottom:46px}.atelier-heading{font-size:clamp(42px,6.4vw,66px)}.atelier-proof .hero-proof{padding:18px 12px 18px 0;gap:9px}.atelier-proof .hero-proof+.hero-proof{padding-left:12px}.atelier-proof .hero-proof strong{font-size:32px}.atelier-proof .hero-proof b{font-size:12px}.atelier-proof .hero-proof small{font-size:10px}.atelier-scroll{display:none}.atelier-proof{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.atelier-inner{grid-template-columns:1fr;gap:32px;padding-bottom:36px}.atelier-hero{padding:40px 20px 0}.atelier-heading{font-size:clamp(46px,11vw,63px)}.atelier-kicker{font-size:9px;letter-spacing:.02em}.atelier-name{margin-top:19px}.atelier-heading{margin-bottom:18px}.atelier-description{font-size:16px}.atelier-actions{margin:22px 0 20px;gap:9px}.atelier-cta,.atelier-resume{padding:0 13px;font-size:13px;height:46px;gap:10px}.atelier-portrait{width:75%;max-width:310px}.atelier-photo-mat{padding:9px;box-shadow:8px 9px 0 #e4e9df}.atelier-portrait figcaption{margin-top:18px}.atelier-portrait figcaption span{font-size:9px;max-width:120px;text-align:right}.atelier-proof .hero-proof{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 7px 14px 0}.atelier-proof .hero-proof+.hero-proof{padding-left:8px}.atelier-proof .hero-proof strong{font-size:29px}.atelier-proof .hero-proof b{font-size:11px;line-height:1.3}.atelier-proof .hero-proof small{font-size:9px;line-height:1.3}.atelier-tech span{font-size:11px;padding:5px 8px}.atelier-project-diagram{height:12rem}.atelier-project-diagram svg{width:270px}}
+@media(hover:none),(pointer:coarse){.atelier-portrait:hover .atelier-photo img{transform:none}#skills .skill-card:hover,#experience .experience-bento-card:hover,#projects .project-card:hover,#blog .engineering-note:hover,#skills .motion-visible.skill-card:hover,#experience .motion-visible.experience-bento-card:hover,#projects .motion-visible.project-card:hover,#blog .motion-visible.engineering-note:hover{transform:none;box-shadow:none}#skills .skill-card::after{display:none}.atelier-scroll:hover i{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.atelier-enter,.atelier-line>span,.atelier-portrait{animation:none!important;transform:none!important;opacity:1!important}.atelier-photo-mat,.atelier-photo img,.motion-reveal,.motion-reveal.motion-visible,#skills .skill-card,#experience .experience-bento-card,#projects .project-card{transition:none!important;transform:none!important;opacity:1!important}#skills .skill-card::after,#experience .current-pulse::after{animation:none!important}}
